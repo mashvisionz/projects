@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FuelMate</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+    <meta
+      name="description"
+      content="Calculate your vehicle's fuel consumption and travel expenses instantly. Enter trip distance, fuel price, and vehicle mileage to estimate your total journey cost with FuelMate."
+    />
+
+    <meta
+      name="keywords"
+      content="Fuel Calculator, Fuel Cost Calculator, Trip Cost Calculator, Mileage Calculator, Travel Expense Calculator, FuelMate, Vehicle Fuel Consumption"
+    />
+
+    <meta name="author" content="FuelMate" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta property="og:title" content="FuelMate - Smart Trip Cost Calculator" />
+
+    <meta
+      property="og:description"
+      content="Plan your journey smarter. Calculate fuel requirements, mileage, and estimated travel costs in seconds."
+    />
+
+    <meta property="og:type" content="website" />
+  </head>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/main.css" />
+
+  <body>
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="assets/BG_video.mp4" type="video/mp4" />
+    </video>
+    <a class="logo" href="#" title="FuelMate"
+      >Fuel<strong></strong><small>Mate</small></a
+    >
+    <form method="GET" id="myForm" action="/">
+      <div class="front" id="front">
+        <input
+          id="to"
+          name="to"
+          type="number"
+          step="any"
+          placeholder="Travel Distance (KM)"
+          oninput="isEmpty()"
+          min="1"
+          required
+        />
+        <input
+          id="fuelrate"
+          name="fuelrate"
+          type="number"
+          min="0.01"
+          step="0.01"
+          placeholder="Fuel Rate (1 ltr)"
+          oninput="isEmpty()"
+          required
+        />
+        <input
+          id="mileage"
+          name="mileage"
+          type="number"
+          placeholder="Mileage of vehicle"
+          oninput="isEmpty()"
+          min="0.01"
+          step="0.01"
+          required
+        />
+        <input type="submit" id="submit" disabled />
+      </div>
+      <div class="back">
+        <p id="dataValue">
+          Distance: <strong id="distance-display"></strong> km &nbsp;| &nbsp;
+          Fuel Price is <strong id="price"></strong> Rs/-&nbsp;| &nbsp; Fuel
+          required <strong id="totalLiter"></strong> liters
+        </p>
+        <input type="reset" id="reset" />
+      </div>
+      <p class="error" id="error"></p>
+    </form>
+    <audio id="audio2" loop autoplay preload="auto">
+      <source src="assets/sound.wav" type="audio/wav" />
+      Your browser does not support the audio element.
+    </audio>
+    <script src="assets/js/script.js"></script>
+    <script>
+      const myAudio = document.getElementById("audio2");
+
+      document.addEventListener("click", function startAudio() {
+        myAudio
+          .play()
+          .then(() => {
+           
+          })
+          .catch((error) => {
+            console.log("Audio playback failed:", error);
+          });
+
+        document.removeEventListener("click", startAudio);
+      });
+    </script>
+  </body>
+</html>
